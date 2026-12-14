@@ -1,0 +1,15 @@
+<h1>Profile</h1>
+
+<p>Username: {{ request.user.username }}</p>
+<p>Active subscriptions: {{ active_subscriptions_count }}</p>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save profile</button>
+</form>
+
+<form method="post" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button type="submit">Log out</button>
+</form>
