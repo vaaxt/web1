@@ -1,0 +1,9 @@
+<h1>{{ title }}</h1>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save</button>
+</form>
+
+<p><a href="{% url 'subscription_list' %}">Back to subscriptions</a></p>

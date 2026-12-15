@@ -1,0 +1,38 @@
+<h1>My subscriptions</h1>
+
+<p>Monthly total: {{ total_monthly_cost }}</p>
+<p><a href="{% url 'subscription_create' %}">Add subscription</a></p>
+
+<form method="get">
+    <label>
+        Category
+        <select name="category">
+            <option value="">All</option>
+            {% for value, label in category_choices %}
+                <option value="{{ value }}"{% if selected_category == value %} selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    <label>
+        Search by name
+        <input type="search" name="search" value="{{ search }}">
+    </label>
+    <button type="submit">Filter</button>
+</form>
+
+<ul>
+    {% for subscription in subscriptions %}
+        <li>
+            {{ subscription.name }} — {{ subscription.category }} —
+            {{ subscription.price }} / {{ subscription.period }} —
+            next payment: {{ subscription.next_payment }}
+            {% if not subscription.is_active %}(inactive){% endif %}
+            <a href="{% url 'subscription_update' subscription.pk %}">Edit</a>
+            <a href="{% url 'subscription_delete' subscription.pk %}">Delete</a>
+        </li>
+    {% empty %}
+        <li>No subscriptions found.</li>
+    {% endfor %}
+</ul>
+
+<p><a href="{% url 'profile' %}">Profile</a></p>

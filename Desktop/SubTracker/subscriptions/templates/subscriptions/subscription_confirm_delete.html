@@ -1,0 +1,10 @@
+<h1>Delete subscription</h1>
+
+<p>Are you sure you want to delete "{{ subscription.name }}"?</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Delete</button>
+</form>
+
+<p><a href="{% url 'subscription_list' %}">Cancel</a></p>
